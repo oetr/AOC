@@ -8,34 +8,58 @@
 #+OPTIONS: tex:dvisvgm
 
 * Day 1
-** Part One
-#+begin_src racket :session *aoc-2026-01* :exports both
-  (require advent-of-code)
+#+NAME: data
+#+begin_src racket :session *aoc-2026-01* :exports code :results output
+  (require advent-of-code
+           plot)
 
   (define input (fetch-aoc-input (find-session) 2026 1 #:cache #true))
 
   (define ids (map string->number (string-split input)))
 
-  (define frequencies
-    (for/fold ([frequencies (hash)])
-              ([id ids])
-      (hash-update frequencies id add1 1)))
+  (printf "min: ~a, max: ~a\n" (apply min ids) (apply max ids))
+#+end_src
 
-  (define freqs-sorted (sort (hash->list frequencies)
-                             (lambda (a b) (> (cdr a) (cdr b)))))
+The ids are in this range:
+#+RESULTS: data
+: min: 101, max: 998
 
-  (apply * (map car (take freqs-sorted 3)))
+** Part One
+#+begin_src racket :session *aoc-2026-01* :exports both :results output
+  (define (one ids)
+    (define frequencies
+      (for/fold ([frequencies (hash)])
+                ([id ids])
+        (hash-update frequencies id add1 1)))
+
+    (define freqs-sorted (sort (hash->list frequencies)
+                               (lambda (a b) (> (cdr a) (cdr b)))))
+
+    (apply * (map car (take freqs-sorted 3))))
+
+  (displayln (time (one ids)))
 #+end_src
 
 #+RESULTS:
+: cpu time: 0 real time: 0 gc time: 0
 : 281965740
 
 ** Part Two
-#+begin_src racket :session *aoc-2026-01* :exports both
-  (apply * (map car (take-right freqs-sorted 3)))
+#+begin_src racket :session *aoc-2026-01* :exports both :results output
+  (define (two ids)
+      (define frequencies
+        (for/fold ([frequencies (hash)])
+                  ([id ids])
+          (hash-update frequencies id add1 1)))
+
+      (define freqs-sorted (sort (hash->list frequencies)
+                                 (lambda (a b) (> (cdr a) (cdr b)))))
+
+      (apply * (map car (take-right freqs-sorted 3))))
+
+  (displayln (time (two ids)))
 #+end_src
 
 #+RESULTS:
+: cpu time: 0 real time: 0 gc time: 0
 : 143638748
-
-
