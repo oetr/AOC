@@ -7,12 +7,13 @@
 #+OPTIONS: creator:nil author:nil email:nil date:nil title:nil html-style:nil html-scripts:nil timestamp:nil
 #+OPTIONS: tex:dvisvgm
 
-* Day 1
+* Day 1 : Racket
 #+NAME: data
 #+begin_src racket :session *aoc-2026-01* :exports both :results output
   #lang racket
   (require advent-of-code
-           plot)
+           plot
+           "./threading.rkt")
 
   (define input (fetch-aoc-input (find-session) 2026 1 #:cache #true))
 
@@ -25,40 +26,56 @@ The ids are in this range:
 #+RESULTS: data
 : min: 101, max: 998
 
+Some helpers:
+#+begin_src racket :session *aoc-2026-01* :exports code
+(define (compute-frequencies ids)
+    (for/fold ([frequencies (hash)])
+              ([id ids])
+      (hash-update frequencies id add1 0)))
+
+  (define (sort-frequencies frequencies)
+    (sort (hash-keys frequencies) >
+          #:key (lambda (id) (hash-ref frequencies id))))
+#+end_src
+
+#+RESULTS:
+
+#+begin_src racket :session *aoc-2026-01* :exports both :results raw :file ./images/01-data.png
+  (plot (points (for/list ([(k v) (compute-frequencies ids)])
+                  (vector k v))
+                #:alpha 0.4
+                #:sym 'fullcircle1
+                #:color "blue")
+        #:y-label "frequency" #:x-label "id"
+        #:x-min (- (apply min ids) 50)
+        #:x-max (+ 50 (apply max ids))
+        #:y-max 8)
+#+end_src
+
+#+RESULTS:
+[[file:./images/01-data.png]]
+
 ** Part One
 #+begin_src racket :session *aoc-2026-01* :exports both :results output
-  (define (one ids)
-    (define frequencies
-      (for/fold ([frequencies (hash)])
-                ([id ids])
-        (hash-update frequencies id add1 1)))
-
-    (define freqs-sorted (sort (hash->list frequencies)
-                               (lambda (a b) (> (cdr a) (cdr b)))))
-
-    (apply * (map car (take freqs-sorted 3))))
-
-  (displayln (time (one ids)))
+  (displayln 
+   (time
+    (~> (compute-frequencies ids)
+        (sort-frequencies _)
+        (apply * (take _ 3)))))
 #+end_src
 
 #+RESULTS:
 : cpu time: 0 real time: 0 gc time: 0
 : 281965740
 
+
 ** Part Two
 #+begin_src racket :session *aoc-2026-01* :exports both :results output
-  (define (two ids)
-      (define frequencies
-        (for/fold ([frequencies (hash)])
-                  ([id ids])
-          (hash-update frequencies id add1 1)))
-
-      (define freqs-sorted (sort (hash->list frequencies)
-                                 (lambda (a b) (> (cdr a) (cdr b)))))
-
-      (apply * (map car (take-right freqs-sorted 3))))
-
-  (displayln (time (two ids)))
+  (displayln
+   (time
+    (~> (compute-frequencies ids)
+        (sort-frequencies _)
+        (apply * (take-right _ 3)))))
 #+end_src
 
 #+RESULTS:
