@@ -7,7 +7,9 @@
 #+OPTIONS: creator:nil author:nil email:nil date:nil title:nil html-style:nil html-scripts:nil timestamp:nil
 #+OPTIONS: tex:dvisvgm
 
-#+begin_src racket :session *aoc-2026-01* :exports code
+* Day 1
+** Part 1
+#+begin_src racket :session *aoc-2026-01* :exports both
   (require advent-of-code)
 
   (define input (fetch-aoc-input (find-session) 2026 1 #:cache #true))
@@ -27,6 +29,4 @@
 
 #+RESULTS:
 : 281965740
-
-
 
