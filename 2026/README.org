@@ -8,7 +8,7 @@
 #+OPTIONS: tex:dvisvgm
 
 * Day 1
-# Part 1
+** Part One
 #+begin_src racket :session *aoc-2026-01* :exports both
   (require advent-of-code)
 
@@ -30,4 +30,12 @@
 #+RESULTS:
 : 281965740
 
-# Part 2
+** Part Two
+#+begin_src racket :session *aoc-2026-01* :exports both
+  (apply * (map car (take-right freqs-sorted 3)))
+#+end_src
+
+#+RESULTS:
+: 143638748
+
+
