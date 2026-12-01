@@ -1,0 +1,32 @@
+#+STARTUP: overview
+#+TITLE:   AoC 2026
+#+LANGUAGE:    en
+#+OPTIONS: H:3 num:t toc:t \n:nil @:t ::t |:t ^:t -:t f:t *:t <:t
+#+OPTIONS: TeX:t LaTeX:t skip:nil d:t todo:nil pri:nil
+#+OPTIONS: tags:not-in-toc
+#+OPTIONS: creator:nil author:nil email:nil date:nil title:nil html-style:nil html-scripts:nil timestamp:nil
+#+OPTIONS: tex:dvisvgm
+
+#+begin_src racket :session *aoc-2026-01* :exports code
+  (require advent-of-code)
+
+  (define input (fetch-aoc-input (find-session) 2026 1 #:cache #true))
+
+  (define ids (map string->number (string-split input)))
+
+  (define frequencies
+    (for/fold ([frequencies (hash)])
+              ([id ids])
+      (hash-update frequencies id add1 1)))
+
+  (define freqs-sorted (sort (hash->list frequencies)
+                             (lambda (a b) (> (cdr a) (cdr b)))))
+
+  (apply * (map car (take freqs-sorted 3)))
+#+end_src
+
+#+RESULTS:
+: 281965740
+
+
+
