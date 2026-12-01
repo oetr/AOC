@@ -10,6 +10,7 @@
 * Day 1
 #+NAME: data
 #+begin_src racket :session *aoc-2026-01* :exports both :results output
+  #lang racket
   (require advent-of-code
            plot)
 
