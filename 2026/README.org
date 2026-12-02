@@ -81,3 +81,66 @@ Some helpers:
 #+RESULTS:
 : cpu time: 0 real time: 0 gc time: 0
 : 143638748
+
+* Day 2 : Python
+#+begin_src python :session *aoc-2026-02* :exports both
+from aoc_input import get_input
+import numpy as np
+
+text = get_input(2026, 2)
+# convert program to numbers
+char2id = {k: i for i, k in enumerate('roygbv')}
+program = [char2id[t] for t in text[:-1]]
+
+state2steps = (np.zeros((6, 6), np.int8) + 5 + np.arange(6) - np.arange(6).reshape((6, 1))) % 6 + 1
+state2steps
+#+end_src
+
+#+RESULTS:
+: array([[6, 1, 2, 3, 4, 5],
+:        [5, 6, 1, 2, 3, 4],
+:        [4, 5, 6, 1, 2, 3],
+:        [3, 4, 5, 6, 1, 2],
+:        [2, 3, 4, 5, 6, 1],
+:        [1, 2, 3, 4, 5, 6]])
+
+
+** Part One
+#+begin_src python :session *aoc-2026-02* :exports both
+state = 0
+total = 0
+for color in program:
+    steps = state2steps[state][color]
+    total += steps
+    state = (state + steps) % 6
+
+total
+#+end_src
+
+#+RESULTS:
+: 3958
+
+** Part Two
+#+begin_src python :session *aoc-2026-02* :exports both
+  def bestInstruction(state, counts):
+      possible = np.where(counts > 0)[0]
+      best = np.argmax(state2steps[state][possible])
+      counts[possible[best]] -= 1
+      return state2steps[state][possible[best]]
+
+  counts = np.zeros((6), np.uint8)
+
+  for p in program:
+      counts[p] += 1
+  state = 0
+  total = 0
+  for _ in program:
+      steps = bestInstruction(state, counts)
+      total += steps
+      state = (state + steps) % 6
+
+  total
+#+end_src
+
+#+RESULTS:
+: 6511
